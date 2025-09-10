@@ -1,6 +1,7 @@
 const express =require('express');
 const app =express();
-const port = 5001
+const dotenv =require('dotenv')
+dotenv.config()
 
 let allMusic = [
     {id:1, title:'Brymo', songUrl:'https://www.youtube.com/watch?v=voIUvlH6DUE&list=RDvoIUvlH6DUE&start_radio=1&pp=ygUQb2xhbnJld2FqdSBicnltb6AHAdIHCQmyCQGHKiGM7w%3D%3D',artist:'Olarenwaju',genre:"Hiphop"},
@@ -9,7 +10,7 @@ let allMusic = [
     {id:4, title:'Weeding Nasheed', songUrl:'https://www.youtube.com/watch?v=OoP_GZIAajM&list=RDOoP_GZIAajM&start_radio=1&pp=ygUNaXNsYW1pYyBtdXNpY6AHAQ%3D%3D',artist:'Suel',genre:"islamic song"}
 ]
 
-
+const port = process.env.PORT||5001;
 app.get('/music',(req,res)=>{
     res.send(allMusic)
 })
