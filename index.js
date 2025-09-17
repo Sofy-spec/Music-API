@@ -1,5 +1,6 @@
 const express =require('express');
 const app =express();
+const cors = require('cors')
 const dotenv =require('dotenv')
 dotenv.config()
 
@@ -9,6 +10,7 @@ let allMusic = [
     {id:3, title:'Qolbi fil Modinah', songUrl:'https://www.youtube.com/watch?v=2VLqZtded_0&list=RD2VLqZtded_0&start_radio=1&pp=ygUNaXNsYW1pYyBtdXNpY6AHAQ%3D%3D',artist:'Maher Zain and Harris j',genre:"islamic song"},
     {id:4, title:'Weeding Nasheed', songUrl:'https://www.youtube.com/watch?v=OoP_GZIAajM&list=RDOoP_GZIAajM&start_radio=1&pp=ygUNaXNsYW1pYyBtdXNpY6AHAQ%3D%3D',artist:'Suel',genre:"islamic song"}
 ]
+app.use(cors());
 
 const port = process.env.PORT||5001;
 app.get('/music',(req,res)=>{
